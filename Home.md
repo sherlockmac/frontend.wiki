@@ -1,5 +1,6 @@
-Welcome to the frontend wiki!
+# Welcome to the Front-end wiki!
 
 You can find resources for the lessons here.
 
-Here's a link to [git wiki]() page.
+## Version Control System
+Here's a link to [git wiki](/) page.
