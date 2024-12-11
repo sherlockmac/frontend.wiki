@@ -154,3 +154,99 @@ Now you have a local copy of the repository with all its branches available. You
 git branch -a
 ```
 This will show both local and remote branches.
+
+## Get Branches in a forked repo
+
+### Setting Up the Remote
+
+Before you can access branches from the original repository, you need to set up the remote connection:
+
+1. List your current remotes:
+
+```
+git remote -v
+```
+
+2. Add the original repository as an upstream remote:
+
+```
+git remote add upstream https://github.com/ORIGINAL_OWNER/ORIGINAL_REPOSITORY.git
+```
+
+Verify the new upstream repository:
+
+```
+git remote -v
+```
+
+You should now see both `origin` (your fork) and `upstream` (original repo) listed [5].
+
+### Fetching New Branches
+
+To get branches from the original repository:
+
+1. Fetch the latest changes from the upstream repository:
+
+```
+git fetch upstream
+```
+
+This will download all the branches from the upstream repository without merging them into your current branch [5].
+
+### Accessing New Branches
+
+Now you can view and switch to the new branches:
+
+1. List all branches, including the newly fetched ones:
+
+```
+git branch -a
+```
+
+2. To check out a new branch:
+
+```
+git checkout -b newbranchname upstream/newbranchname
+```
+
+Or simply:
+
+```
+git checkout newbranchname
+```
+
+If you've already checked out a local branch, you can switch to the upstream branch:
+
+```
+git checkout --track upstream/newbranchname
+```
+
+### Pushing Local Branches to Your Fork
+
+If you want to push the new branch to your fork:
+
+1. Make sure you're on the branch you want to push:
+
+```
+git checkout newbranchname
+```
+
+2. Push the branch to your fork:
+
+```
+git push origin newbranchname
+```
+
+### Key Points to Consider
+
+- Always fetch before checking out a new branch to ensure you have the latest information.
+- You can track multiple upstream branches simultaneously.
+- Remember that your fork's default branch might not match the original repository's default branch.
+
+### Best Practices
+
+- Regularly sync your fork with the upstream repository to keep it up-to-date.
+- When contributing back to the original repository, create a pull request from your fork to the upstream repository.
+- Use meaningful names for your branches to easily identify their purpose.
+
+By following these steps, you'll be able to access and work with branches from both your fork and the original repository.
